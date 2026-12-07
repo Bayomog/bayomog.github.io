@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agathe Bayomog · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  poised, premium, quietly confident: a marketing project lead's portfolio for senior recruiters
+   IDEA   a navy night-sky observatory: proof cards drift like charted stars around the name, a slow constellation links them
+   PICTURE the hero (centred name + floating proof cards over a live constellation), an illustrated 4-step method orbit, a hand-drawn caricature
+   COLOUR midnight navy #050b1a / #0a1a36 / #11284f, pearl ink #eef2fb, ice-blue accent #8fb4ff, champagne hairlines #d9c39a
+   TYPE   Cormorant Garamond display (italic accent line) + Manrope text */
+:root{color-scheme:dark;--bg:#050b1a;--navy:#0a1a36;--navy2:#11284f;--ink:#eef2fb;--mute:#a3b2cf;--line:#1b2d50;--card:rgb(10 22 46/.78);--ice:#8fb4ff;--ice2:#c4d6ff;--gold:#d9c39a}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,58px);margin-bottom:30px}h3{font-size:24px}p{margin:0}
+em.acc{font-style:italic;color:var(--ice2)}.mute{color:var(--mute)}
+.band{padding:clamp(48px,6vw,100px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 55% at 50% -10%,#163a74 0%,transparent 60%),radial-gradient(50% 45% at 100% 60%,rgb(17 40 79/.9),transparent 70%),radial-gradient(55% 50% at 0% 90%,rgb(10 26 54/.95),transparent 70%),linear-gradient(180deg,#071230,#050b1a 60%)}
+.sheen{position:fixed;inset:-30%;z-index:0;pointer-events:none;background:conic-gradient(from 200deg at 50% 50%,transparent 0 40%,rgb(143 180 255/.06) 48%,transparent 56% 100%);animation:sh 26s linear infinite}
+@keyframes sh{to{transform:rotate(360deg)}}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+#sakura{position:fixed;inset:0;z-index:4;pointer-events:none}
+#fx{position:fixed;inset:0;z-index:8;pointer-events:none;filter:blur(.6px) saturate(1.3)}
+.wd{display:inline-block;white-space:nowrap}.wd .dz,.wd.dz{display:inline-block}.dz{will-change:translate}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.glow{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;background:radial-gradient(circle,rgb(143 180 255/.16),rgb(217 195 154/.05) 45%,transparent 68%);pointer-events:none;z-index:1;opacity:0;transition:opacity .4s}
+main,footer,.top{position:relative;z-index:3}
+.bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--ice),var(--gold));z-index:9}
+.top{position:fixed;top:0;left:0;right:0;z-index:7;background:linear-gradient(rgb(5 11 26/.94) 55%,transparent);display:flex;align-items:center;gap:14px;padding:12px max(3vw,16px)}
+.mono{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;flex:1}
+.mono i{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-style:normal;font-size:19px;line-height:1;background:rgb(10 26 54/.8);color:var(--ink)}
+.mono i s{text-decoration:none;font-style:italic;color:var(--gold)}
+.pill{display:flex;align-items:center;gap:2px;background:rgb(10 22 46/.72);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:6px}
+.pill a{text-decoration:none;font-size:14px;padding:9px 13px;border-radius:999px;color:var(--mute);transition:.25s;white-space:nowrap}
+.pill a:hover,.pill a.on{color:var(--ink);background:var(--navy2)}
+.pill a.li{color:var(--ink);border:1px solid var(--line)}.pill a.li:hover{border-color:#ff7ac8;box-shadow:0 0 14px rgb(255 122 200/.45)}
+.pill a.cv{color:#071230;background:var(--ice2)}.pill a.cv:hover{background:#fff}
+@media(max-width:900px){.pill a.opt{display:none}}@media(max-width:560px){.mono span,.pill a.cv{display:none}.pill a{padding:8px 9px;font-size:13px}.pill a.opt2{display:none}}
+</style>
+<canvas id="stars"></canvas><canvas id="sakura"></canvas><canvas id="fx"></canvas><div class="sky"></div><div class="sheen"></div><div class="glow" id="glow"></div><div class="grain"></div><div class="bar" id="bar"></div>
+<div class="pv" id="pv" aria-hidden="true"><span class="lab" id="pvl"></span><div class="stage" id="pvs"></div></div>
+
+<div class="top">
+<a class="mono" href="#top" data-pv="Accueil"><i>A<s>b</s></i><span>Agathe Bayomog</span></a>
+<nav class="pill" aria-label="Navigation"><a href="#top" class="on opt2">Accueil</a><a href="#methode" class="opt">Méthode</a><a href="#projets">Projets</a><a href="#parcours" class="opt">Parcours</a><a href="#contact" class="opt2">Contact</a><a class="li" href="https://www.linkedin.com/in/agathe-bayomog">LinkedIn ↗</a><a class="cv" href="cv.html">CV ↗</a></nav>
+</div>
+
+<main>
+<style>
+.hero{position:relative;min-height:min(100svh,900px);display:grid;place-items:center;text-align:center;padding-top:120px;overflow:hidden}
+.hin{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;margin-bottom:24px;border:1px solid var(--line);background:rgb(10 26 54/.7);border-radius:999px;padding:7px 16px}
+.dot{width:9px;height:9px;border-radius:50%;background:#5ee0b0;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgb(94 224 176/.6)}100%{box-shadow:0 0 0 10px rgb(94 224 176/0)}}
+.hero h1{font-size:clamp(48px,8vw,112px);color:#fff;font-weight:500}
+.hero h1 em{display:block;font-size:.5em;margin-top:.16em;font-style:italic;color:var(--ice2)}
+.lead{font-size:18px;max-width:62ch;margin:26px auto 0;color:var(--mute)}.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;background:rgb(10 22 46/.6);transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);border-color:var(--ice);box-shadow:0 0 24px rgb(143 180 255/.4);outline:none}
+.btn.main{background:var(--ink);color:#071230;border-color:var(--ink)}
+.scroll{margin-top:34px;font-size:12px;letter-spacing:.2em;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:sc 2s ease-in-out infinite}
+@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.fl{position:absolute;z-index:1;background:rgb(10 22 46/.86);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;box-shadow:0 24px 50px rgb(0 0 0/.5);transform:translate(var(--px,0),var(--py,0)) rotate(var(--r));transition:transform .25s ease-out;width:216px}
+.fl small{display:block;font-size:12.5px;color:var(--mute)}
+.fl b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:36px;line-height:1.05;color:var(--ice2)}
+.fl.paper{background:linear-gradient(160deg,#f6f1e6,#e9dfca);color:#0b1630;border-color:var(--gold);width:206px}
+.fl.paper small{color:#4f4a3c}.fl.paper strong{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:25px;line-height:1.05;margin:4px 0 8px}.fl.paper .k{font-size:13px;color:#8a6c2f;font-weight:700}
+.chain{display:flex;gap:6px;align-items:center;flex-wrap:wrap;width:auto}
+.chain span{border:1px solid var(--line);border-radius:7px;padding:5px 9px;font-size:13px;background:var(--navy)}
+.chain span:last-child{background:var(--ice);border-color:var(--ice);color:#071230;font-weight:700}
+.line{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--ice));margin-top:10px}
+.f1{left:4%;top:17%;--r:-5deg}.f2{right:5%;top:15%;--r:5deg}.f3{left:2%;top:53%;--r:4deg}.f4{right:3%;top:56%;--r:-4deg}.f5{left:9%;bottom:8%;--r:-3deg}.f6{right:8%;bottom:5%;--r:3deg}
+@media(max-width:1100px){.f3,.f4{display:none}}
+@media(max-width:900px){.hero{min-height:0;padding-bottom:30px;display:flex;flex-direction:column}.fl{position:relative;left:auto;right:auto;top:auto;bottom:auto;--r:0deg;width:auto}.fl.paper{width:auto}.fly{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:34px;order:2;width:100%}.f5,.f6{grid-column:1/-1}}
+@media(min-width:901px){.fly{display:contents}}@media(max-width:560px){.fly{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero" id="top">
+<div class="fly">
+<div class="fl f1" data-d="18"><small>Autolove · France</small><b>≈ 1 mois</b><small>de la conception à la mise en ligne</small></div>
+<div class="fl paper f2" data-d="-22"><span class="k">ESSEC Douala</span><strong>Master 2 Gestion, Analyse &amp; Évaluation de Projets</strong><small>2023 – 2026</small></div>
+<div class="fl f3" data-d="12"><small>Reporting mensuel</small><b>Direction</b><small>résultats commerciaux et marketing, pistes d’optimisation</small></div>
+<div class="fl f4" data-d="-14"><small>Missions menées</small><b>2 pays</b><small>France et Cameroun</small><div class="line"></div></div>
+<div class="fl chain f5" data-d="10"><span>Étude</span><span>Campagne</span><span>Fidélisation</span><span>Reporting</span></div>
+<div class="fl f6" data-d="-10"><small>Certification</small><b>Afreximbank</b><small>Certificate in Intra-African Trade</small></div>
+</div>
+<div class="hin">
+<div class="status"><span class="dot"></span>Agathe Bayomog · Ouverte à de nouvelles opportunités</div>
+<h1>Chargée de projets marketing<em>&amp; relation client.</em></h1>
+<p class="lead">Plus de 3 ans d’expérience en <b>acquisition, fidélisation client et marketing digital</b>, en entreprise et en missions indépendantes en France et au Cameroun. Je pilote les projets de bout en bout, de l’étude de marché jusqu’au <b>reporting de direction</b>.</p>
+<div class="cta"><a class="btn main" href="#projets">Voir mes projets →</a><a class="btn" href="#contact">Me contacter</a><a class="btn" href="cv.html">CV</a><a class="btn" href="https://www.linkedin.com/in/agathe-bayomog">LinkedIn ↗</a></div>
+<div class="scroll">DÉFILER<i></i></div>
+</div>
+</header>
+
+<style>
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:rgb(10 26 54/.55);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:46px;width:max-content;padding:18px 0;animation:roll 36s linear infinite}
+.track span{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--mute);white-space:nowrap}
+.track span::after{content:"✦";color:var(--gold);margin-left:46px;font-size:13px;vertical-align:middle}
+@keyframes roll{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<style>
+.pipe{position:relative;background:linear-gradient(160deg,rgb(17 40 79/.85),rgb(5 11 26/.85) 70%);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,42px)}
+.pipe .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:28px}.pipe .head span{font-size:14px;color:var(--mute)}
+.stages{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.stages::before{content:"";position:absolute;left:6%;right:6%;top:34px;height:1px;background:linear-gradient(90deg,var(--navy2),var(--gold),var(--navy2))}
+.stages::after{content:"";position:absolute;top:29px;left:6%;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 16px var(--ice),0 0 30px var(--ice);animation:travel 6s ease-in-out infinite alternate}
+@keyframes travel{to{left:calc(94% - 11px)}}
+.st svg{width:68px;height:68px;display:block;margin-bottom:16px;position:relative;z-index:1}
+.st small{font-size:12.5px;color:var(--gold);font-weight:700}.st h3{margin:4px 0 8px}.st p{font-size:15px;color:var(--mute)}
+.st .proof{margin-top:12px;font-size:13.5px;border-left:1px solid var(--gold);padding-left:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:30px}
+.kpis div{background:rgb(5 11 26/.8);padding:20px}.kpis b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,3.8vw,48px);line-height:1;color:#fff}.kpis span{font-size:13.5px;color:var(--mute)}
+@media(max-width:900px){.stages,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stages::before,.stages::after{display:none}}@media(max-width:560px){.stages{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="methode"><div class="wrap">
+<h2>Ma méthode, <em class="acc">en image.</em></h2>
+<div class="pipe">
+<div class="head"><h3>Un projet marketing, de l’analyse aux résultats</h3><span>Appliquée chez SIRAVI Care, DNIMAS Créative et en missions indépendantes</span></div>
+<div class="stages">
+<div class="st"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#0a1a36" stroke="#1b2d50"/><circle cx="30" cy="30" r="12" fill="none" stroke="#c4d6ff" stroke-width="3"/><path d="M39 39l11 11" stroke="#c4d6ff" stroke-width="4" stroke-linecap="round"/><path d="M24 33l4-5 4 3 5-7" fill="none" stroke="#d9c39a" stroke-width="2"/></svg><small>Analyser</small><h3>Comprendre le marché</h3><p>Études de marché, veille concurrentielle, analyse des pratiques du secteur.</p><div class="proof">Nouvelles opportunités identifiées chez SIRAVI Care</div></div>
+<div class="st"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#0a1a36" stroke="#1b2d50"/><rect x="21" y="16" width="26" height="34" rx="3" fill="none" stroke="#c4d6ff" stroke-width="2.5"/><path d="M27 26h14M27 32h14M27 38h9" stroke="#d9c39a" stroke-width="2.5" stroke-linecap="round"/></svg><small>Planifier</small><h3>Cadrer le projet</h3><p>Cahier des charges, planification, coordination des parties prenantes.</p><div class="proof">Cahiers des charges rédigés chez DNIMAS Créative</div></div>
+<div class="st"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#0a1a36" stroke="#1b2d50"/><path d="M18 38v-8l22-10v28l-22-10z" fill="none" stroke="#c4d6ff" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 40l3 9h5l-2-7" fill="none" stroke="#c4d6ff" stroke-width="2.5" stroke-linejoin="round"/><path d="M46 28c3 2 3 10 0 12" fill="none" stroke="#d9c39a" stroke-width="2.5" stroke-linecap="round"/></svg><small>Activer</small><h3>Acquérir</h3><p>Campagnes sur les réseaux sociaux, contenus et supports de vente, SEO et SEA.</p><div class="proof">Campagnes publicitaires Batis Revolus BTP</div></div>
+<div class="st"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#0a1a36" stroke="#1b2d50"/><path d="M18 46l10-10 8 6 14-16" fill="none" stroke="#c4d6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="26" r="4" fill="#d9c39a"/><path d="M16 50h36" stroke="#1b2d50" stroke-width="2"/></svg><small>Fidéliser et mesurer</small><h3>Prouver</h3><p>Actions de fidélisation, suivi de la performance, reporting à la direction.</p><div class="proof">Reporting mensuel avec pistes d’optimisation</div></div>
+</div>
+<div class="kpis">
+<div><b data-n="3" data-p="+">+3</b><span>ans d’expérience en marketing et relation client</span></div>
+<div><b data-n="2">2</b><span>pays : France et Cameroun</span></div>
+<div><b data-n="3">3</b><span>diplômes : BTS, licence, Master 2</span></div>
+<div><b data-n="1">1</b><span>certification Afreximbank Academy</span></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgb(143 180 255/.16),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:rgb(217 195 154/.6);box-shadow:0 0 30px rgb(143 180 255/.14)}.card:hover::before{opacity:1}
+.card ul{margin:14px 0 0;padding-left:18px;color:var(--mute)}.card li{margin:5px 0}
+.tag{display:inline-block;font-size:13px;color:var(--gold);margin-bottom:10px;font-weight:700}
+.card .go{display:inline-block;margin-top:16px;font-weight:700;color:var(--ice2)}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projets"><div class="wrap">
+<h2>Projets <em class="acc">réalisés.</em></h2>
+<div class="cols">
+<article class="card"><span class="tag">France · Site web no-code</span><h3>Autolove</h3><p class="mute" style="margin-top:10px">Site de réservation de lavage auto à domicile, conçu avec Base44 et mis en ligne en un mois environ.</p><ul><li>Parcours de réservation pensé pour le client</li><li>Conception et lancement menés de bout en bout</li></ul><a class="go" href="https://autolove.fr">autolove.fr ↗</a></article>
+<article class="card"><span class="tag">Cameroun · Réseaux sociaux</span><h3>Batis Revolus BTP</h3><p class="mute" style="margin-top:10px">Reprise de la présence digitale d’une entreprise du BTP.</p><ul><li>Reprise et animation des pages Facebook</li><li>Campagnes publicitaires</li><li>Réalisation de spots vidéo et de flyers</li></ul></article>
+<article class="card"><span class="tag">Agences et TPE · Graphisme</span><h3>Création graphique</h3><p class="mute" style="margin-top:10px">Identités visuelles et supports pour plusieurs clients.</p><ul><li>Logos</li><li>Flyers et supports commerciaux</li><li>Contenus pour les réseaux sociaux (Canva)</li></ul></article>
+</div></div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center}
+.ring{width:min(400px,100%);aspect-ratio:1;border-radius:50%;padding:5px;background:conic-gradient(from var(--a,0deg),var(--gold),var(--navy2),var(--ice),var(--navy),var(--gold));animation:spin 10s linear infinite;margin:0 auto}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes spin{to{--a:360deg}}
+.ring>div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#1b3d78,#0a1a36 70%)}
+.ring svg{width:100%;height:100%;display:block}
+.about p+p{margin-top:14px}.about .lead{margin:0;text-align:left}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="apropos"><div class="wrap about">
+<div class="ring"><div>
+<svg viewBox="0 0 400 400" role="img" aria-label="Caricature illustrée d’Agathe Bayomog">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2e"/><stop offset="1" stop-color="#5e3620"/></linearGradient><linearGradient id="jk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3d74"/><stop offset="1" stop-color="#0d1f40"/></linearGradient></defs>
+<g opacity=".5" fill="#c4d6ff"><circle cx="70" cy="80" r="1.6"/><circle cx="330" cy="70" r="2"/><circle cx="300" cy="140" r="1.3"/><circle cx="90" cy="170" r="1.2"/><circle cx="350" cy="210" r="1.5"/></g>
+<path d="M60 400c8-82 64-118 140-118s132 36 140 118z" fill="url(#jk)"/>
+<path d="M150 292l50 58 50-58-18-10h-64z" fill="#eef2fb"/>
+<path d="M150 292l-22 14 40 70 32-26zM250 292l22 14-40 70-32-26z" fill="#13294f"/>
+<circle cx="200" cy="356" r="4" fill="#d9c39a"/>
+<rect x="178" y="236" width="44" height="50" rx="18" fill="#5e3620"/>
+<ellipse cx="200" cy="96" rx="70" ry="44" fill="#141414"/>
+<path d="M140 104c-8 10-12 30-10 50 8-20 30-38 70-40 40 2 62 20 70 40 2-20-2-40-10-50z" fill="#141414"/>
+<g stroke="#2b2b2b" stroke-width="3" fill="none" opacity=".9"><path d="M152 88c16-14 30-18 48-18"/><path d="M168 78c12-8 22-10 32-10"/><path d="M248 88c-16-14-30-18-48-18"/><path d="M232 78c-12-8-22-10-32-10"/></g>
+<ellipse cx="200" cy="176" rx="66" ry="78" fill="url(#sk)"/>
+<ellipse cx="134" cy="182" rx="10" ry="16" fill="#6b3f25"/><ellipse cx="266" cy="182" rx="10" ry="16" fill="#6b3f25"/>
+<circle cx="132" cy="202" r="4" fill="#d9c39a"/><circle cx="268" cy="202" r="4" fill="#d9c39a"/>
+<path d="M140 140c10-34 40-50 60-50s50 16 60 50c-16-18-38-26-60-26s-44 8-60 26z" fill="#141414"/>
+<g fill="none" stroke="#0b0b0b" stroke-width="6"><circle cx="174" cy="174" r="22"/><circle cx="226" cy="174" r="22"/><path d="M196 172h8M152 170l-14-4M248 170l14-4"/></g>
+<circle cx="174" cy="176" r="5" fill="#1a0f08"/><circle cx="226" cy="176" r="5" fill="#1a0f08"/>
+<circle cx="176" cy="174" r="1.6" fill="#fff"/><circle cx="228" cy="174" r="1.6" fill="#fff"/>
+<path d="M158 146c8-5 18-6 26-3M216 143c8-3 18-2 26 3" stroke="#141414" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M200 182c-2 12-4 20-10 24 6 4 14 4 20 0" fill="none" stroke="#4a2a17" stroke-width="3" stroke-linecap="round"/>
+<path d="M176 222c14 14 34 14 48 0" fill="#7a2a2a" stroke="#4a1f1f" stroke-width="2"/><path d="M180 223c12 6 28 6 40 0" fill="#fff"/>
+<ellipse cx="160" cy="206" rx="10" ry="6" fill="#a8583c" opacity=".35"/><ellipse cx="240" cy="206" rx="10" ry="6" fill="#a8583c" opacity=".35"/>
+</svg>
+</div></div>
+<div><h2>À propos.</h2>
+<p class="lead">Diplômée d’un Master 2 en Gestion, Analyse et Évaluation de Projets (ESSEC Douala) et d’une licence professionnelle E-commerce et Marketing Numérique (Université Évry Paris-Saclay), je fais le lien entre l’analyse du marché, l’action commerciale et l’expérience client.</p>
+<p class="lead">Chez SIRAVI Care, j’ai piloté l’acquisition sur les réseaux sociaux, la fidélisation et le reporting mensuel à la direction. Chez DNIMAS Créative, j’ai travaillé l’expérience utilisateur d’un site e-commerce et le référencement. Depuis 2023, je mène en parallèle des missions indépendantes : un site lancé en un mois en France, la présence digitale d’une entreprise du BTP au Cameroun, et des identités visuelles pour des agences et TPE.</p>
+<p class="lead">Organisée, rigoureuse et autonome, j’aime l’innovation, l’amélioration continue et la transformation digitale. Basée à Douala, Cameroun.</p></div>
+</div></section>
+
+<style>
+.tl{border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:180px minmax(0,1fr) auto 44px;gap:20px;padding:22px 0;align-items:center;cursor:pointer}
+summary::-webkit-details-marker{display:none}summary:focus-visible{outline:2px solid var(--ice);outline-offset:4px;border-radius:8px}
+summary .d{color:var(--mute);font-size:14px}summary .p{color:var(--mute);font-size:15px;margin-top:4px}
+.kind{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mute);white-space:nowrap}
+.plus{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:22px;transition:transform .3s,background .3s}
+details[open] .plus{transform:rotate(45deg);background:var(--navy2);border-color:var(--gold)}
+details ul{margin:0 0 22px 200px;padding-left:18px;color:var(--mute);font-size:15px}
+@media(max-width:640px){summary{grid-template-columns:minmax(0,1fr) 44px}summary .d{grid-column:1/-1}.kind{display:none}details ul{margin-left:0}}
+</style>
+<section class="band" id="parcours"><div class="wrap">
+<h2>Mon parcours.</h2>
+<div class="tl">
+<details open><summary><span class="d">2023 → aujourd’hui</span><div><h3>Consultante marketing digital indépendante</h3><p class="p">Missions freelance, France et Cameroun · en parallèle du Master 2</p></div><span class="kind">Expérience</span><span class="plus">+</span></summary><ul><li>Autolove (France) : conception et mise en ligne en un mois environ d’un site de réservation de lavage auto à domicile, en no-code avec Base44</li><li>Batis Revolus BTP (Cameroun) : reprise et animation des pages Facebook, campagnes publicitaires, spots vidéo et flyers</li><li>Agences et TPE : identités visuelles et supports de communication</li></ul></details>
+<details><summary><span class="d">Oct. 2022 → oct. 2023</span><div><h3>Responsable commerciale et marketing</h3><p class="p">SIRAVI Care</p></div><span class="kind">Expérience</span><span class="plus">+</span></summary><ul><li>Pilotage des campagnes d’acquisition sur les réseaux sociaux, supports de vente et contenus</li><li>Études de marché et veille concurrentielle pour identifier de nouvelles opportunités</li><li>Actions d’amélioration du service et de fidélisation</li><li>Reporting mensuel à la direction : résultats commerciaux et marketing, pistes d’optimisation</li></ul></details>
+<details><summary><span class="d">Févr. → sept. 2022</span><div><h3>Chargée de marketing digital (stage)</h3><p class="p">DNIMAS Créative</p></div><span class="kind">Expérience</span><span class="plus">+</span></summary><ul><li>Amélioration de l’expérience utilisateur du site web et de la plateforme e-commerce</li><li>Recherche de mots clés, SEO et SEA</li><li>Cahiers des charges et coordination des parties prenantes</li><li>Veille concurrentielle et analyse des pratiques du marché</li></ul></details>
+<details><summary><span class="d">2020 → 2021</span><div><h3>Stages commerciaux et relation client</h3><p class="p">ISTEC · Stelissima Spa</p></div><span class="kind">Expérience</span><span class="plus">+</span></summary><ul><li>Prospection et fidélisation, développement du portefeuille client</li><li>Suivi des actions commerciales et reporting, gestion de base de données clients</li></ul></details>
+<details><summary><span class="d">2023 → 2026</span><div><h3>Master 2 Gestion, Analyse et Évaluation de Projets</h3><p class="p">ESSEC, Douala</p></div><span class="kind">Formation</span><span class="plus">+</span></summary><ul><li>Gestion, analyse et évaluation de projets</li></ul></details>
+<details><summary><span class="d">2021 → 2022</span><div><h3>Licence professionnelle E-commerce et Marketing Numérique</h3><p class="p">Université Évry Paris-Saclay</p></div><span class="kind">Formation</span><span class="plus">+</span></summary><ul><li>E-commerce et marketing numérique</li></ul></details>
+<details><summary><span class="d">2019 → 2021</span><div><h3>BTS Marketing Commerce Vente</h3><p class="p">ISTEC, Douala</p></div><span class="kind">Formation</span><span class="plus">+</span></summary><ul><li>Marketing, commerce et vente</li></ul></details>
+</div></div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}.skills h3{margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:rgb(10 22 46/.6);border-radius:999px;padding:8px 14px;font-size:15px;transition:.25s}
+.chips span:hover{border-color:var(--gold);color:#fff}
+@media(max-width:700px){.skills{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap skills">
+<div><h3>Compétences</h3><div class="chips"><span>Acquisition client</span><span>Fidélisation client</span><span>Campagnes social media</span><span>SEO · SEA</span><span>Études de marché</span><span>Veille concurrentielle</span><span>Expérience utilisateur</span><span>Planification</span><span>Cahier des charges</span><span>Coordination des parties prenantes</span><span>Suivi d’activité et reporting</span><span>Leadership d’équipe</span></div></div>
+<div><h3>Outils</h3><div class="chips"><span>MS Office</span><span>MS Project</span><span>Google Workspace</span><span>Trello</span><span>Canva</span><span>Base44 (no-code / IA)</span></div>
+<h3 style="margin-top:28px">Certification</h3><div class="chips"><span>Certificate in Intra-African Trade · Afreximbank Academy</span></div></div>
+</div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;background:linear-gradient(135deg,rgb(17 40 79/.9),rgb(5 11 26/.9));border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px)}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;gap:12px;align-items:center;text-decoration:none;background:rgb(5 11 26/.6);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:56px;transition:border-color .25s,transform .25s}
+.links a:hover,.links a:focus-visible{border-color:var(--gold);transform:translateX(4px);outline:none}
+.links small{color:var(--mute);font-size:13px}
+@media(max-width:900px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact"><div class="wrap contact">
+<div><h2>Parlons de <em class="acc">votre projet.</em></h2><p class="lead" style="margin:0;text-align:left">Je recherche un poste de chargée de projets marketing, marketing digital ou relation client, au sein d’une organisation où mener des projets de l’analyse jusqu’aux résultats.</p></div>
+<div class="links">
+<a href="mailto:agathebayomog@gmail.com"><span>agathebayomog@gmail.com</span><small>E-mail</small></a>
+<a href="tel:+237698522930"><span>+237 6 98 52 29 30</span><small>Téléphone</small></a>
+<a href="https://www.linkedin.com/in/agathe-bayomog"><span>linkedin.com/in/agathe-bayomog</span><small>LinkedIn ↗</small></a>
+<a href="cv.html"><span>Voir et télécharger le CV</span><small>CV</small></a>
+</div></div></section>
+</main>
+
+<style>
+.sig{padding-block:40px 28px;border-top:1px solid var(--line)}.sig .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.sgn{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:38px;color:var(--gold);line-height:1;display:block}.sgr{font-size:14px}.sgm{font-size:13px;color:var(--mute)}
+.pv{position:fixed;z-index:10;top:84px;left:0;width:380px;height:238px;border-radius:18px;border:1px solid rgb(217 195 154/.5);background:var(--bg);box-shadow:0 30px 60px rgb(0 0 0/.6);overflow:hidden;opacity:0;transform:translateY(-8px) scale(.97);transition:opacity .2s,transform .2s;pointer-events:none}
+.pv.show{opacity:1;transform:none}
+.pv .lab{position:absolute;left:10px;top:10px;z-index:2;font-size:12px;background:rgb(10 22 46/.88);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.pv .stage{position:absolute;left:0;top:0;transform-origin:top left;animation:pan var(--dur,9s) ease-in-out infinite alternate}
+@keyframes pan{0%,12%{translate:0 0}88%,100%{translate:0 var(--pan,0px)}}
+.pv .stage>*{margin:0!important}
+.lic{position:absolute;inset:0;background:#f3f2ef;color:#1d1d1d;font-family:system-ui,sans-serif;filter:grayscale(1)}
+.lic .cov{height:72px;background:linear-gradient(120deg,#0b1a33,#2a3f8f 60%,#8fb4ff)}
+.lic .av{position:absolute;left:18px;top:34px;width:78px;height:78px;border-radius:50%;border:3px solid #fff;background:#3a3a3a;color:#fff;display:grid;place-items:center;font:600 28px "Cormorant Garamond",serif}
+.lic .bd{padding:46px 18px 0;font-size:12.5px;line-height:1.4}.lic b{display:block;font-size:16px}
+.lic .lk{display:inline-block;margin-top:10px;background:#0a66c2;color:#fff;border-radius:999px;padding:5px 14px;font-weight:600}
+@media(max-width:900px),(pointer:coarse){.pv{display:none}}
+</style>
+<footer class="band sig"><div class="wrap"><div><span class="sgn">Agathe Bayomog</span><span class="sgr">Chargée de projets marketing &amp; relation client</span></div><div class="sgm">© <span id="yr">2026</span> Agathe Bayomog · Douala, Cameroun · <a href="https://www.linkedin.com/in/agathe-bayomog">LinkedIn</a></div></div></footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer:fine)').matches;
+const words=['Acquisition client','Fidélisation','Relation client','Études de marché','Veille concurrentielle','SEO · SEA','Expérience utilisateur','Gestion de projet','Reporting','Canva','Base44','MS Project'];
+document.getElementById('track').innerHTML=words.concat(words).map(t=>'<span>'+t+'</span>').join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const figs=document.querySelectorAll('.kpis b');
+const count=el=>{const n=+el.dataset.n,p=el.dataset.p||'';const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=p+Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);io.unobserve(e.target)}}),{threshold:.6});figs.forEach(f=>io.observe(f))}
+
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
+
+const bar=document.getElementById('bar');
+const links=[...document.querySelectorAll('.pill a[href^="#"]')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const onScroll=()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+'%';let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<160)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* starfield + constellation */
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');let W=0,H=0,stars=[];const dpr=Math.min(2,devicePixelRatio||1);
+const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(dpr,0,0,dpr,0,0);
+const n=Math.round(W*H/9000);stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6.28,vx:(Math.random()-.5)*.06,vy:(Math.random()-.5)*.06,g:Math.random()<.12}))};
+size();addEventListener('resize',size);
+let mx=-999,my=-999;
+const draw=t=>{cx.clearRect(0,0,W,H);
+for(const s of stars){if(!reduce){s.x+=s.vx;s.y+=s.vy;if(s.x<0)s.x=W;if(s.x>W)s.x=0;if(s.y<0)s.y=H;if(s.y>H)s.y=0}
+const a=.35+.45*Math.sin(t/900+s.p);cx.fillStyle=s.g?'rgba(217,195,154,'+a+')':'rgba(196,214,255,'+a+')';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fill()}
+cx.lineWidth=.6;
+for(let i=0;i<stars.length;i++){const s=stars[i];const dm=Math.hypot(s.x-mx,s.y-my);if(dm>170)continue;
+for(let j=i+1;j<stars.length;j++){const q=stars[j];const d=Math.hypot(s.x-q.x,s.y-q.y);if(d<90&&Math.hypot(q.x-mx,q.y-my)<170){cx.strokeStyle='rgba(143,180,255,'+(.35*(1-d/90))+')';cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(q.x,q.y);cx.stroke()}}}
+if(!reduce)requestAnimationFrame(draw)};
+requestAnimationFrame(draw);
+
+const glow=document.getElementById('glow');const fls=[...document.querySelectorAll('.fl')];const wide=matchMedia('(min-width:901px)');
+if(fine&&!reduce){addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;glow.style.opacity=1;glow.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)';
+if(wide.matches){const dx=e.clientX/W-.5,dy=e.clientY/H-.5;fls.forEach(f=>{const d=+f.dataset.d;f.style.setProperty('--px',(dx*d)+'px');f.style.setProperty('--py',(dy*d)+'px')})}},{passive:true});
+document.addEventListener('pointerleave',()=>{glow.style.opacity=0;mx=my=-999})}
+
+
+/* kinetic hero text: letters and cards slide away from the cursor */
+const hero=document.getElementById('top');
+const splitTxt=(root,unit)=>{const walk=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const ws=document.createElement('span');ws.className='wd';if(unit==='l'){[...w].forEach(L=>{const ls=document.createElement('span');ls.className='dz';ls.textContent=L;ws.appendChild(ls)})}else{ws.classList.add('dz');ws.textContent=w}f.appendChild(ws)});ch.replaceWith(f)}else if(ch.nodeType===1&&ch.tagName!=='BR')walk(ch)})};walk(root)};
+if(!reduce&&fine&&hero){
+splitTxt(hero.querySelector('h1'),'l');splitTxt(hero.querySelector('.lead'),'w');
+hero.querySelectorAll('.status,.scroll,.fl').forEach(e=>e.classList.add('dz'));
+const items=[...hero.querySelectorAll('.dz')].map(el=>({el,x:0,y:0,r:0,w:el.classList.contains('fl')?1.6:(el.closest('h1')?1:.7)}));
+const measure=()=>items.forEach(it=>{const b=it.el.getBoundingClientRect();it.cx=b.left+b.width/2+scrollX-it.x;it.cy=b.top+b.height/2+scrollY-it.y});
+let hx=-9999,hy=-9999,act=false,run=false;const R=150;
+const tick=()=>{let moving=false;for(const it of items){let tx=0,ty=0,tr=0;if(act){const dx=it.cx-(hx+scrollX),dy=it.cy-(hy+scrollY),d=Math.hypot(dx,dy);if(d<R){const f=Math.pow(1-d/R,2)*90*it.w;tx=dx/(d||1)*f;ty=dy/(d||1)*f;tr=(dx>0?1:-1)*f*.35}}
+it.x+=(tx-it.x)*.2;it.y+=(ty-it.y)*.2;it.r+=(tr-it.r)*.2;
+if(Math.abs(it.x)>.1||Math.abs(it.y)>.1||Math.abs(tx)>.1){moving=true;it.el.style.translate=it.x.toFixed(1)+'px '+it.y.toFixed(1)+'px';it.el.style.rotate=it.r.toFixed(1)+'deg'}else if(it.el.style.translate){it.el.style.translate='';it.el.style.rotate='';it.x=it.y=it.r=0}}
+if(moving||act)requestAnimationFrame(tick);else run=false};
+const go=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(measure);measure();addEventListener('resize',measure);
+hero.addEventListener('pointermove',e=>{hx=e.clientX;hy=e.clientY;act=true;go()});
+hero.addEventListener('pointerleave',()=>{act=false;go()});}
+
+/* neon cursor trail */
+const fx=document.getElementById('fx'),fc=fx.getContext('2d');let pts=[];const LIFE=420;
+const fsize=()=>{fx.width=innerWidth*dpr;fx.height=innerHeight*dpr;fx.style.width=innerWidth+'px';fx.style.height=innerHeight+'px';fc.setTransform(dpr,0,0,dpr,0,0);fc.lineCap='round';fc.lineJoin='round'};
+if(fine&&!reduce){fsize();addEventListener('resize',fsize);
+addEventListener('pointermove',e=>{const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];const t=performance.now();for(const v of evs)pts.push({x:v.clientX,y:v.clientY,t})},{passive:true});
+const layers=[[46,.06],[26,.12],[11,.3],[3.5,.85]];
+const col=(k,a)=>'hsla('+(218+k*112)+',95%,'+(60+k*18)+'%,'+a+')';
+const loop=now=>{fc.clearRect(0,0,innerWidth,innerHeight);pts=pts.filter(p=>now-p.t<LIFE);if(pts.length>90)pts=pts.slice(-90);
+if(pts.length>1){fc.globalCompositeOperation='lighter';for(const [w,a] of layers){for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i];const age=1-(now-q.t)/LIFE;const k=i/pts.length;fc.strokeStyle=col(k,a*age);fc.lineWidth=w*(.35+.65*k)*(.6+.4*age);fc.beginPath();fc.moveTo(p.x,p.y);fc.lineTo(q.x,q.y);fc.stroke()}}}
+requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+
+/* fluorescent sakura petals: they drift down and swirl away from the cursor */
+const sk=document.getElementById('sakura'),sc=sk.getContext('2d');let petals=[];
+const ssize=()=>{sk.width=innerWidth*dpr;sk.height=innerHeight*dpr;sk.style.width=innerWidth+'px';sk.style.height=innerHeight+'px';sc.setTransform(dpr,0,0,dpr,0,0)};
+const hues=[322,330,338,300];
+const mk=top=>({x:Math.random()*innerWidth,y:top?-20-Math.random()*innerHeight:Math.random()*innerHeight,s:6+Math.random()*8,vy:.35+Math.random()*.7,vx:-.2+Math.random()*.5,a:Math.random()*6.28,va:(Math.random()-.5)*.04,f:Math.random()*6.28,h:hues[Math.floor(Math.random()*hues.length)],ox:0,oy:0});
+ssize();addEventListener('resize',ssize);
+const N=reduce?14:Math.min(46,Math.round(innerWidth/30));for(let i=0;i<N;i++)petals.push(mk(false));
+const petal=(p)=>{sc.save();sc.translate(p.x+p.ox,p.y+p.oy);sc.rotate(p.a);sc.scale(1,.6+.4*Math.sin(p.f));
+sc.shadowColor='hsl('+p.h+' 100% 65%)';sc.shadowBlur=16;
+const g=sc.createLinearGradient(0,-p.s,0,p.s);g.addColorStop(0,'hsla('+p.h+',100%,82%,.95)');g.addColorStop(1,'hsla('+p.h+',100%,60%,.75)');sc.fillStyle=g;
+const s=p.s;sc.beginPath();sc.moveTo(0,s);sc.bezierCurveTo(s*.9,s*.4,s*.8,-s*.7,s*.22,-s);sc.lineTo(0,-s*.72);sc.lineTo(-s*.22,-s);sc.bezierCurveTo(-s*.8,-s*.7,-s*.9,s*.4,0,s);sc.fill();sc.restore()};
+const sloop=t=>{sc.clearRect(0,0,innerWidth,innerHeight);
+for(const p of petals){p.y+=p.vy;p.x+=p.vx+Math.sin(t/1400+p.f)*.35;p.a+=p.va;p.f+=.03;
+if(fine&&mx>-900){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<120){const k=(1-d/120)*3;p.vx+=dx/(d||1)*k*.12;p.vy+=dy/(d||1)*k*.06}}
+p.vx*=.985;p.vx=Math.max(-2.5,Math.min(2.5,p.vx));p.vy+=(0.35+((p.s-6)/8)*.5-p.vy)*.01;
+if(p.y>innerHeight+30||p.x<-40||p.x>innerWidth+40)Object.assign(p,mk(true),{y:-20});petal(p)}
+if(!reduce)requestAnimationFrame(sloop)};
+requestAnimationFrame(sloop);
+
+/* hover previews */
+const pv=document.getElementById('pv'),pvs=document.getElementById('pvs'),pvl=document.getElementById('pvl');const PW=380,PH=238;let hideT=0,cur='';
+const card=(t,b,btn)=>'<div style="position:absolute;inset:0;background:#f4f6fb;color:#0b1630;font:13px/1.45 Manrope,sans-serif"><div style="height:46px;background:linear-gradient(120deg,#050b1a,#11284f 60%,#8fb4ff)"></div><div style="padding:16px 18px"><b style="display:block;font-size:16px">'+t+'</b>'+b+'<br><span style="display:inline-block;margin-top:12px;background:#11284f;color:#fff;border-radius:999px;padding:5px 14px;font-weight:700">'+btn+'</span></div></div>';
+const show=a=>{clearTimeout(hideT);const h=a.getAttribute('href')||'';let k='';
+if(h.startsWith('#'))k='sec';else if(/linkedin/.test(h))k='li';else if(/cv\.html$/.test(h))k='cv';else if(h.startsWith('mailto'))k='mail';else if(h.startsWith('tel'))k='tel';else return;
+if(cur!==h){cur=h;pvs.style.animation='none';pvs.innerHTML='';pvs.style.transform='none';pvs.style.width=PW+'px';pvs.style.height=PH+'px';pvs.style.setProperty('--pan','0px');
+if(k==='sec'){const t=document.querySelector(h);if(!t)return;const c=t.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.querySelectorAll('details').forEach(d=>d.open=true);
+const w=t.offsetWidth,sc=PW/w;pvs.style.width='';pvs.style.height='';c.style.width=w+'px';c.style.minHeight='0';pvs.style.transform='scale('+sc+')';pvs.appendChild(c);
+const pan=Math.min(0,PH-c.offsetHeight*sc);pvs.style.setProperty('--pan',pan+'px');pvs.style.setProperty('--dur',Math.max(4,Math.abs(pan)/40)+'s');pvl.textContent='Aperçu · '+(a.dataset.pv||a.textContent).replace(/[↗→]/g,'').trim().slice(0,30)}
+else if(k==='cv'){pvs.innerHTML=card('CV · Agathe Bayomog','Chargée de projets marketing &amp; relation client<br><span style="color:#5b6680">1 page · version PDF à télécharger</span>','Ouvrir le CV');pvl.textContent='CV'}
+else if(k==='li'){pvs.innerHTML='<div class="lic"><div class="cov"></div><div class="av">AB</div><div class="bd"><b>Agathe BAYOMOG</b>Chargée de projets marketing &amp; relation client · Gestion &amp; coordination des activités<br><span style="color:#666">Douala, Cameroun · 476 relations</span><br><span class="lk">Voir le profil LinkedIn</span></div></div>';pvl.textContent='LinkedIn · profil'}
+else if(k==='mail'){pvs.innerHTML=card('Nouveau message','<span style="color:#5b6680">À :</span> agathebayomog@gmail.com<br><span style="color:#5b6680">Objet :</span> Opportunité – chargée de projets marketing','Écrire');pvl.textContent='E-mail'}
+else{pvs.innerHTML=card('+237 6 98 52 29 30','Agathe Bayomog · Douala, Cameroun','Appeler');pvl.textContent='Téléphone'}
+void pvs.offsetWidth;pvs.style.animation=''}
+const r=a.getBoundingClientRect();let x=r.left+r.width/2-PW/2;x=Math.max(12,Math.min(innerWidth-PW-12,x));let y=r.bottom+14;if(y+PH>innerHeight-10)y=r.top-PH-14;pv.style.left=x+'px';pv.style.top=Math.max(8,y)+'px';pv.classList.add('show')};
+const hide=()=>{hideT=setTimeout(()=>pv.classList.remove('show'),120)};
+if(fine){document.querySelectorAll('.pill a,.cta a,.links a,.mono,footer a').forEach(a=>{a.addEventListener('mouseenter',()=>show(a));a.addEventListener('mouseleave',hide);a.addEventListener('focus',()=>show(a));a.addEventListener('blur',hide)})}
+}
+</script>
+</body>
+</html>
