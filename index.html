@@ -47,7 +47,8 @@ main,footer,.top{position:relative;z-index:3}
 .pill a{text-decoration:none;font-size:14px;padding:9px 13px;border-radius:999px;color:var(--mute);transition:.25s;white-space:nowrap}
 .pill a:hover,.pill a.on{color:var(--ink);background:var(--navy2)}
 .pill a.li{color:var(--ink);border:1px solid var(--line)}.pill a.li:hover{border-color:#ff7ac8;box-shadow:0 0 14px rgb(255 122 200/.45)}
-.pill a.cv{color:#071230;background:var(--ice2)}.pill a.cv:hover{background:#fff}
+.pill a.cv{color:#071230;background:var(--ice2)}
+.pill a.me{position:relative;padding:0;margin-left:4px;display:block;background:none}.me img{width:38px;height:38px;border-radius:50%;object-fit:cover;filter:grayscale(1);display:block;border:1px solid var(--gold)}.me::after{content:"";position:absolute;right:0;bottom:1px;width:10px;height:10px;border-radius:50%;background:#5ee0b0;border:2px solid var(--bg)}.me span{position:absolute;right:0;top:46px;white-space:nowrap;font-size:13px;background:var(--navy);border:1px solid var(--line);border-radius:10px;padding:6px 10px;opacity:0;transform:translateY(-4px);transition:.2s;pointer-events:none;color:var(--ink)}.me:hover span{opacity:1;transform:none}.pill a.cv:hover{background:#fff}
 @media(max-width:900px){.pill a.opt{display:none}}@media(max-width:560px){.mono span,.pill a.cv{display:none}.pill a{padding:8px 9px;font-size:13px}.pill a.opt2{display:none}}
 </style>
 <canvas id="stars"></canvas><canvas id="sakura"></canvas><canvas id="fx"></canvas><div class="sky"></div><div class="sheen"></div><div class="glow" id="glow"></div><div class="grain"></div><div class="bar" id="bar"></div>
@@ -55,7 +56,7 @@ main,footer,.top{position:relative;z-index:3}
 
 <div class="top">
 <a class="mono" href="#top" data-pv="Accueil"><i>A<s>b</s></i><span>Agathe Bayomog</span></a>
-<nav class="pill" aria-label="Navigation"><a href="#top" class="on opt2">Accueil</a><a href="#methode" class="opt">Méthode</a><a href="#projets">Projets</a><a href="#parcours" class="opt">Parcours</a><a href="#contact" class="opt2">Contact</a><a class="li" href="https://www.linkedin.com/in/agathe-bayomog">LinkedIn ↗</a><a class="cv" href="cv.html">CV ↗</a></nav>
+<nav class="pill" aria-label="Navigation"><a href="#top" class="on opt2">Accueil</a><a href="#methode" class="opt">Méthode</a><a href="#projets">Projets</a><a href="#parcours" class="opt">Parcours</a><a href="#contact" class="opt2">Contact</a><a class="li" href="https://www.linkedin.com/in/agathe-bayomog">LinkedIn ↗</a><a class="cv" href="cv.html">CV ↗</a><a class="me" href="#contact" aria-label="Disponible, me contacter"><img src="agathe.jpg" alt=""><span>Disponible · Me contacter</span></a></nav>
 </div>
 
 <main>
@@ -87,7 +88,9 @@ main,footer,.top{position:relative;z-index:3}
 .f1{left:4%;top:17%;--r:-5deg}.f2{right:5%;top:15%;--r:5deg}.f3{left:2%;top:53%;--r:4deg}.f4{right:3%;top:56%;--r:-4deg}.f5{left:9%;bottom:8%;--r:-3deg}.f6{right:8%;bottom:5%;--r:3deg}
 @media(max-width:1100px){.f3,.f4{display:none}}
 @media(max-width:900px){.hero{min-height:0;padding-bottom:30px;display:flex;flex-direction:column}.fl{position:relative;left:auto;right:auto;top:auto;bottom:auto;--r:0deg;width:auto}.fl.paper{width:auto}.fly{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:34px;order:2;width:100%}.f5,.f6{grid-column:1/-1}}
-@media(min-width:901px){.fly{display:contents}}@media(max-width:560px){.fly{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.fly{display:contents}}
+@media(max-width:900px){.fl{animation:bob 5s ease-in-out infinite alternate}.fl:nth-child(2n){animation-duration:6.5s;animation-delay:-2s}.fl:nth-child(3n){animation-duration:7.5s;animation-delay:-1s}}
+@keyframes bob{from{transform:translateY(-5px) rotate(-1deg)}to{transform:translateY(5px) rotate(1deg)}}@media(max-width:560px){.fly{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band hero" id="top">
 <div class="fly">
@@ -172,35 +175,14 @@ main,footer,.top{position:relative;z-index:3}
 .ring{width:min(400px,100%);aspect-ratio:1;border-radius:50%;padding:5px;background:conic-gradient(from var(--a,0deg),var(--gold),var(--navy2),var(--ice),var(--navy),var(--gold));animation:spin 10s linear infinite;margin:0 auto}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes spin{to{--a:360deg}}
 .ring>div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#1b3d78,#0a1a36 70%)}
-.ring svg{width:100%;height:100%;display:block}
+.ring img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.08) brightness(.95)}
+.ring>div{position:relative}.ring>div::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,transparent 45%,rgb(10 26 54/.55) 100%);pointer-events:none}
 .about p+p{margin-top:14px}.about .lead{margin:0;text-align:left}
 @media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="apropos"><div class="wrap about">
 <div class="ring"><div>
-<svg viewBox="0 0 400 400" role="img" aria-label="Caricature illustrée d’Agathe Bayomog">
-<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2e"/><stop offset="1" stop-color="#5e3620"/></linearGradient><linearGradient id="jk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3d74"/><stop offset="1" stop-color="#0d1f40"/></linearGradient></defs>
-<g opacity=".5" fill="#c4d6ff"><circle cx="70" cy="80" r="1.6"/><circle cx="330" cy="70" r="2"/><circle cx="300" cy="140" r="1.3"/><circle cx="90" cy="170" r="1.2"/><circle cx="350" cy="210" r="1.5"/></g>
-<path d="M60 400c8-82 64-118 140-118s132 36 140 118z" fill="url(#jk)"/>
-<path d="M150 292l50 58 50-58-18-10h-64z" fill="#eef2fb"/>
-<path d="M150 292l-22 14 40 70 32-26zM250 292l22 14-40 70-32-26z" fill="#13294f"/>
-<circle cx="200" cy="356" r="4" fill="#d9c39a"/>
-<rect x="178" y="236" width="44" height="50" rx="18" fill="#5e3620"/>
-<ellipse cx="200" cy="96" rx="70" ry="44" fill="#141414"/>
-<path d="M140 104c-8 10-12 30-10 50 8-20 30-38 70-40 40 2 62 20 70 40 2-20-2-40-10-50z" fill="#141414"/>
-<g stroke="#2b2b2b" stroke-width="3" fill="none" opacity=".9"><path d="M152 88c16-14 30-18 48-18"/><path d="M168 78c12-8 22-10 32-10"/><path d="M248 88c-16-14-30-18-48-18"/><path d="M232 78c-12-8-22-10-32-10"/></g>
-<ellipse cx="200" cy="176" rx="66" ry="78" fill="url(#sk)"/>
-<ellipse cx="134" cy="182" rx="10" ry="16" fill="#6b3f25"/><ellipse cx="266" cy="182" rx="10" ry="16" fill="#6b3f25"/>
-<circle cx="132" cy="202" r="4" fill="#d9c39a"/><circle cx="268" cy="202" r="4" fill="#d9c39a"/>
-<path d="M140 140c10-34 40-50 60-50s50 16 60 50c-16-18-38-26-60-26s-44 8-60 26z" fill="#141414"/>
-<g fill="none" stroke="#0b0b0b" stroke-width="6"><circle cx="174" cy="174" r="22"/><circle cx="226" cy="174" r="22"/><path d="M196 172h8M152 170l-14-4M248 170l14-4"/></g>
-<circle cx="174" cy="176" r="5" fill="#1a0f08"/><circle cx="226" cy="176" r="5" fill="#1a0f08"/>
-<circle cx="176" cy="174" r="1.6" fill="#fff"/><circle cx="228" cy="174" r="1.6" fill="#fff"/>
-<path d="M158 146c8-5 18-6 26-3M216 143c8-3 18-2 26 3" stroke="#141414" stroke-width="4" stroke-linecap="round" fill="none"/>
-<path d="M200 182c-2 12-4 20-10 24 6 4 14 4 20 0" fill="none" stroke="#4a2a17" stroke-width="3" stroke-linecap="round"/>
-<path d="M176 222c14 14 34 14 48 0" fill="#7a2a2a" stroke="#4a1f1f" stroke-width="2"/><path d="M180 223c12 6 28 6 40 0" fill="#fff"/>
-<ellipse cx="160" cy="206" rx="10" ry="6" fill="#a8583c" opacity=".35"/><ellipse cx="240" cy="206" rx="10" ry="6" fill="#a8583c" opacity=".35"/>
-</svg>
+<img src="agathe.jpg" alt="Portrait d’Agathe Bayomog" width="400" height="400">
 </div></div>
 <div><h2>À propos.</h2>
 <p class="lead">Diplômée d’un Master 2 en Gestion, Analyse et Évaluation de Projets (ESSEC Douala) et d’une licence professionnelle E-commerce et Marketing Numérique (Université Évry Paris-Saclay), je fais le lien entre l’analyse du marché, l’action commerciale et l’expérience client.</p>
@@ -316,15 +298,28 @@ if(!reduce)requestAnimationFrame(draw)};
 requestAnimationFrame(draw);
 
 const glow=document.getElementById('glow');const fls=[...document.querySelectorAll('.fl')];const wide=matchMedia('(min-width:901px)');
-if(fine&&!reduce){addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;glow.style.opacity=1;glow.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)';
-if(wide.matches){const dx=e.clientX/W-.5,dy=e.clientY/H-.5;fls.forEach(f=>{const d=+f.dataset.d;f.style.setProperty('--px',(dx*d)+'px');f.style.setProperty('--py',(dy*d)+'px')})}},{passive:true});
-document.addEventListener('pointerleave',()=>{glow.style.opacity=0;mx=my=-999})}
+let heroIn=null,heroOut=null,lastReal=0;
+const feed=(x,y,real,trail)=>{mx=x;my=y;if(real)lastReal=performance.now();glow.style.opacity=1;glow.style.transform='translate3d('+x+'px,'+y+'px,0)';
+if(wide.matches){const dx=x/W-.5,dy=y/H-.5;fls.forEach(f=>{const d=+f.dataset.d;f.style.setProperty('--px',(dx*d)+'px');f.style.setProperty('--py',(dy*d)+'px')})}
+if(trail!==false)pts.push({x,y,t:performance.now()});if(heroIn)heroIn(x,y)};
+const release=()=>{glow.style.opacity=0;mx=my=-999;if(heroOut)heroOut()};
+if(!reduce){
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];evs.forEach((v,i)=>feed(v.clientX,v.clientY,true,true))},{passive:true});
+document.addEventListener('pointerleave',release);
+const tp=e=>{const t=e.touches[0];if(t)feed(t.clientX,t.clientY,true,true)};
+addEventListener('touchstart',tp,{passive:true});addEventListener('touchmove',tp,{passive:true});
+addEventListener('touchend',()=>setTimeout(release,350),{passive:true});
+/* phones: when nobody touches, a soft light wanders over the hero so it stays alive */
+if(!fine){let t0=performance.now();const wander=now=>{const h=hero?hero.getBoundingClientRect():null;
+if(h&&h.bottom>120&&now-lastReal>2500){const k=(now-t0)/1000;const x=innerWidth*(.5+.38*Math.sin(k*.7)),y=Math.max(80,h.top)+(Math.min(h.bottom,innerHeight)-Math.max(80,h.top))*(.5+.32*Math.sin(k*1.13+1));feed(x,y,false,true)}
+else if(now-lastReal>2500&&mx>-900)release();requestAnimationFrame(wander)};requestAnimationFrame(wander)}
+}
 
 
 /* kinetic hero text: letters and cards slide away from the cursor */
 const hero=document.getElementById('top');
 const splitTxt=(root,unit)=>{const walk=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const ws=document.createElement('span');ws.className='wd';if(unit==='l'){[...w].forEach(L=>{const ls=document.createElement('span');ls.className='dz';ls.textContent=L;ws.appendChild(ls)})}else{ws.classList.add('dz');ws.textContent=w}f.appendChild(ws)});ch.replaceWith(f)}else if(ch.nodeType===1&&ch.tagName!=='BR')walk(ch)})};walk(root)};
-if(!reduce&&fine&&hero){
+if(!reduce&&hero){
 splitTxt(hero.querySelector('h1'),'l');splitTxt(hero.querySelector('.lead'),'w');
 hero.querySelectorAll('.status,.scroll,.fl').forEach(e=>e.classList.add('dz'));
 const items=[...hero.querySelectorAll('.dz')].map(el=>({el,x:0,y:0,r:0,w:el.classList.contains('fl')?1.6:(el.closest('h1')?1:.7)}));
@@ -336,14 +331,12 @@ if(Math.abs(it.x)>.1||Math.abs(it.y)>.1||Math.abs(tx)>.1){moving=true;it.el.styl
 if(moving||act)requestAnimationFrame(tick);else run=false};
 const go=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
 (document.fonts?document.fonts.ready:Promise.resolve()).then(measure);measure();addEventListener('resize',measure);
-hero.addEventListener('pointermove',e=>{hx=e.clientX;hy=e.clientY;act=true;go()});
-hero.addEventListener('pointerleave',()=>{act=false;go()});}
+heroIn=(x,y)=>{hx=x;hy=y;act=true;go()};heroOut=()=>{act=false;go()};hero.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')heroOut()});}
 
 /* neon cursor trail */
 const fx=document.getElementById('fx'),fc=fx.getContext('2d');let pts=[];const LIFE=420;
 const fsize=()=>{fx.width=innerWidth*dpr;fx.height=innerHeight*dpr;fx.style.width=innerWidth+'px';fx.style.height=innerHeight+'px';fc.setTransform(dpr,0,0,dpr,0,0);fc.lineCap='round';fc.lineJoin='round'};
-if(fine&&!reduce){fsize();addEventListener('resize',fsize);
-addEventListener('pointermove',e=>{const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];const t=performance.now();for(const v of evs)pts.push({x:v.clientX,y:v.clientY,t})},{passive:true});
+if(!reduce){fsize();addEventListener('resize',fsize);
 const layers=[[46,.06],[26,.12],[11,.3],[3.5,.85]];
 const col=(k,a)=>'hsla('+(218+k*112)+',95%,'+(60+k*18)+'%,'+a+')';
 const loop=now=>{fc.clearRect(0,0,innerWidth,innerHeight);pts=pts.filter(p=>now-p.t<LIFE);if(pts.length>90)pts=pts.slice(-90);
@@ -363,7 +356,7 @@ const g=sc.createLinearGradient(0,-p.s,0,p.s);g.addColorStop(0,'hsla('+p.h+',100
 const s=p.s;sc.beginPath();sc.moveTo(0,s);sc.bezierCurveTo(s*.9,s*.4,s*.8,-s*.7,s*.22,-s);sc.lineTo(0,-s*.72);sc.lineTo(-s*.22,-s);sc.bezierCurveTo(-s*.8,-s*.7,-s*.9,s*.4,0,s);sc.fill();sc.restore()};
 const sloop=t=>{sc.clearRect(0,0,innerWidth,innerHeight);
 for(const p of petals){p.y+=p.vy;p.x+=p.vx+Math.sin(t/1400+p.f)*.35;p.a+=p.va;p.f+=.03;
-if(fine&&mx>-900){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<120){const k=(1-d/120)*3;p.vx+=dx/(d||1)*k*.12;p.vy+=dy/(d||1)*k*.06}}
+if(mx>-900){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<120){const k=(1-d/120)*3;p.vx+=dx/(d||1)*k*.12;p.vy+=dy/(d||1)*k*.06}}
 p.vx*=.985;p.vx=Math.max(-2.5,Math.min(2.5,p.vx));p.vy+=(0.35+((p.s-6)/8)*.5-p.vy)*.01;
 if(p.y>innerHeight+30||p.x<-40||p.x>innerWidth+40)Object.assign(p,mk(true),{y:-20});petal(p)}
 if(!reduce)requestAnimationFrame(sloop)};
